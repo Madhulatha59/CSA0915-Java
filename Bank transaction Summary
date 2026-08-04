@@ -1,0 +1,25 @@
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        List<Integer> transactions = new ArrayList<>();
+        String input = sc.nextLine().trim();
+        input = input.replaceAll("[\\{\\}\\s]", ""); 
+        if (!input.isEmpty()) {
+            String[] parts = input.split(",");
+            for (String p : parts) {
+                if (!p.isEmpty()) transactions.add(Integer.parseInt(p));
+            }
+        }
+        int balance = 0;
+        int deposits = 0;
+        int withdrawals = 0;
+        for (int x : transactions) {
+            balance += x;
+            if (x > 0) deposits++;
+            else if (x < 0) withdrawals++;
+        }
+
+        System.out.println("Balance=" + balance + " Deposits=" + deposits + " Withdrawals=" + withdrawals);
+    }
+}
