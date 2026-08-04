@@ -1,0 +1,37 @@
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String line = sc.nextLine();
+        line = line.replace("{", "").replace("}", "").trim();
+        String[] parts = line.split(",");
+        int n = parts.length;
+        int[] marks = new int[n];
+        for (int i = 0; i < n; i++) {
+            marks[i] = Integer.parseInt(parts[i].trim());
+        }
+        int pass = 0, fail = 0;
+        StringBuilder grades = new StringBuilder();
+        for (int i = 0; i < n; i++) {
+            int m = marks[i];
+            String grade;
+            if (m >= 80) {
+                grade = "A";
+                pass++;
+            } else if (m >= 60) {
+                grade = "B";
+                pass++;
+            } else if (m >= 50) {
+                grade = "C";
+                pass++;
+            } else {
+                grade = "Fail";
+                fail++;
+            }
+            grades.append("Student").append(i + 1).append("=").append(grade).append(" ");
+        }
+
+        System.out.println("Pass=" + pass + " Fail=" + fail);
+        System.out.println(grades.toString().trim());
+    }
+}
